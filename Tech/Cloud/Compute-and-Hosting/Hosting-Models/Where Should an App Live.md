@@ -32,6 +32,31 @@ A VPS gives you a machine for job 1, and you build or install jobs 2 and 3 yours
 
 "Focus on customers, not servers" points toward the lower rows; "we already run a cheap server well" points toward the upper rows. Neither is right in general; they put the upkeep in different places.
 
+### The jobs around the core
+The three jobs decide where an app lives. A complete product needs more jobs around them, most of which only show up once real users or money arrive.
+
+| Job | What it does | Self-run | Managed examples |
+|---|---|---|---|
+| **Serving the frontend** | Sends the pages and app files to users | Static files behind a [[Reverse Proxy]] | [[Frontend Hosting]]: Vercel, Netlify, Cloudflare Pages, GitHub Pages |
+| **Storing files** | Holds large files (video, images, uploads) and delivers them fast | Disk on the server | [[Object Storage]]: AWS S3, Cloudflare R2, Supabase Storage |
+| **Shipping changes** | Deploys code, runs domains and DNS, keeps HTTPS certificates current | git pull, Traefik or Caddy with Let's Encrypt | [[CI-CD Pipeline\|CI/CD]]: GitHub Actions, platform auto-deploys on Railway or Vercel |
+| **Watching it** | Logs, uptime checks and error alerts, so you hear about a break before a user does | Log files, health-check scripts | Sentry, Better Stack, Grafana, Datadog |
+| **Protecting it** | Firewall, [[Rate Limiting]], blocking attack traffic | ufw, fail2ban | Cloudflare, a [[Web Application Firewall (WAF)]] |
+| **Talking to users** | Emails, push notifications, SMS | Your own mail server (rarely worth it) | Resend, Postmark, AWS SES, Twilio |
+| **Taking money** | Checkout, subscriptions, tax, invoices, licence keys | Never self-run | Stripe; Paddle, Lemon Squeezy and Polar also handle tax |
+| **Understanding usage** | What people do, where they drop off, what they pay for | A database table and SQL | PostHog, Plausible, Google Analytics |
+
+AI products add four jobs of their own:
+
+| Job | What it does | Examples |
+|---|---|---|
+| **Calling models** | Sends prompts and gets answers | Anthropic API, OpenAI, or the user's own subscription |
+| **Finding the right context** | Embeddings and vector search for [[RAG (Retrieval-Augmented Generation)\|RAG]] | pgvector (in Supabase), Pinecone, Qdrant |
+| **Checking the AI's work** | Traces of each run, [[Evals]], cost tracking | Langfuse, LangSmith, Braintrust |
+| **Running your own models** | GPU machines for open models or fine-tuning | Modal, Replicate, RunPod |
+
+The surrounding jobs are almost always rented, even by teams that run their own servers: nobody sensible builds payments or email delivery. Watching and protecting are the ones most often self-run and most often left half done, which is how a [[Silent Failure]] goes unnoticed.
+
 ### Seven questions to ask about any app
 1. **Who uses it?** Us and people we know, or strangers?
 2. **What happens if it is down for a day?** A shrug, or lost money and trust?
