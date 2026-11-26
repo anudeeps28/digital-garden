@@ -17,6 +17,7 @@ A **hypervisor** is software that slices one powerful physical machine into seve
 - **Azure** — Virtual Machines and VM Scale Sets; Azure Compute Gallery for images.
 - **AWS** — EC2 with AMIs (Amazon Machine Images) and Auto Scaling groups.
 - **Google Cloud** — Compute Engine with custom images and managed instance groups.
+- **VPS hosts** — Hetzner, DigitalOcean, Hostinger, Linode (Akamai), Vultr and AWS Lightsail rent small VMs at a flat monthly price; a "VPS" (virtual private server) is just a cloud VM sold this way.
 - **Others** — VMware vSphere/ESXi, Hyper-V, KVM, Proxmox for on-premises.
 
 ## Source
