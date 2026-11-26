@@ -1,5 +1,5 @@
 ---
-aliases: ["tech/scale-to-zero", "tech/cloud/scale-to-zero"]
+aliases: ["tech/scale-to-zero", "tech/cloud/scale-to-zero", "tech/cloud/compute-and-hosting/scale-to-zero"]
 type: atomic
 tags: [coding/azure, devops]
 date: 2026-06-26

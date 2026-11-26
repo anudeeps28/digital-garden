@@ -1,5 +1,5 @@
 ---
-aliases: ["tech/cloud/managed-web-hosting-(paas)"]
+aliases: ["tech/cloud/managed-web-hosting-(paas)", "tech/cloud/compute-and-hosting/managed-web-hosting-(paas)"]
 type: atomic
 tags: [coding/azure, coding/security, devops, web]
 date: 2026-10-01

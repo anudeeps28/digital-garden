@@ -1,5 +1,5 @@
 ---
-aliases: ["tech/iis", "tech/cloud/iis"]
+aliases: ["tech/iis", "tech/cloud/iis", "tech/cloud/compute-and-hosting/iis"]
 type: atomic
 tags: [coding, web-server, iis, microsoft]
 date: 2026-04-02

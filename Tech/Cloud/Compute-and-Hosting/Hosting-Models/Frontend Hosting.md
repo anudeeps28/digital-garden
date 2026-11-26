@@ -1,4 +1,5 @@
 ---
+aliases: ["tech/cloud/compute-and-hosting/frontend-hosting"]
 type: atomic
 tags: [web, devops, coding/cloud]
 date: 2026-11-26

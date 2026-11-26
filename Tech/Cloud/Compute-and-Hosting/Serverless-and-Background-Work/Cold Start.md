@@ -1,5 +1,5 @@
 ---
-aliases: ["tech/cloud/cold-start"]
+aliases: ["tech/cloud/cold-start", "tech/cloud/compute-and-hosting/cold-start"]
 type: atomic
 tags: [coding/cloud, performance, coding/distributed-systems]
 date: 2026-10-31

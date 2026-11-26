@@ -1,4 +1,5 @@
 ---
+aliases: ["tech/cloud/compute-and-hosting/where-should-an-app-live"]
 type: atomic
 tags: [framework, coding/cloud, coding/architecture, devops, business/startup]
 date: 2026-11-26
@@ -12,13 +13,32 @@ No hosting choice is good or bad on its own. Each one trades money, control and 
 ## Definition
 Choosing where an app runs means choosing who looks after each layer: the frontend files, the running backend, the database, logins, and background jobs. You can rent one [[Virtual Machines|VPS]] and run all of it yourself, or hand each layer to a managed service. A self-run box is cheap, flexible and handles heavy work, but every patch, backup and outage is yours. Managed services cost more per unit of compute and box you in, but they take the upkeep away. The biggest line is **strangers**. While an app is used only by you, your team or your family, a shared password and a single server are fine. Once strangers sign up, you need real accounts, password resets, emails, payments, uptime someone depends on, and care for other people's data. That is where managed auth, databases and hosting start to earn their price.
 
+### Three jobs every app needs
+The choice gets clearer once you see that a backend is really three separate jobs, and each can be owned by you or by a provider:
+
+1. **Running code** — backend logic, AI sessions, workers, bots.
+2. **Keeping data safe** — the database, backups, restores, upgrades.
+3. **Knowing who someone is** — sign-up, login, password resets, Google sign-in, sessions, blocking password guessing.
+
+A VPS gives you a machine for job 1, and you build or install jobs 2 and 3 yourself. A [[Backend-as-a-Service]] like Supabase mostly sells jobs 2 and 3, plus a small, light slice of job 1. So the question is never "VPS or Supabase" but **which of the three jobs you want to own**. What the BaaS really sells is not compute but the boring, dangerous-to-get-wrong parts of jobs 2 and 3.
+
+| Setup | You run | Someone else runs |
+|---|---|---|
+| Everything on one VPS | All three jobs | Nothing |
+| VPS plus a login library (Better Auth, Auth.js) | Code, database, login code | Nothing, but the risky login parts come ready-made |
+| Self-hosted Supabase or PocketBase on a VPS | The machine | Nothing, but you get the BaaS features |
+| BaaS plus a VPS or PaaS worker (common) | The heavy code | Data, logins |
+| BaaS plus a frontend host only | Nothing | Everything (light apps only) |
+
+"Focus on customers, not servers" points toward the lower rows; "we already run a cheap server well" points toward the upper rows. Neither is right in general; they put the upkeep in different places.
+
 ### Seven questions to ask about any app
 1. **Who uses it?** Us and people we know, or strangers?
 2. **What happens if it is down for a day?** A shrug, or lost money and trust?
 3. **Whose data does it hold?** Ours, or strangers' personal or payment details?
-4. **Does it do heavy or long-running work?** AI agent sessions, video processing, indexing files, big scheduled jobs.
+4. **Does it do heavy or long-running work?** AI agent sessions, video processing, indexing files, big scheduled jobs. Those outgrow [[Edge Functions]] and need [[Background Workers]], often with [[Job Orchestration]] once failures matter.
 5. **Who maintains it, and how many hours a week does that cost?**
-6. **What does it cost at 10 users, and at 10,000?**
+6. **What does it cost at 10 users, and at 10,000?** A VPS grows in steps (flat until full, then a bigger box) and is cheap per unit; managed services grow smoothly with usage and cost more per unit, in exchange for your hours.
 7. **How hard is it to move later?** Plain [[PostgreSQL]] and [[Docker]] images move easily; proprietary databases and logic hidden in a vendor's rules do not.
 
 ### The usual home for each kind of app

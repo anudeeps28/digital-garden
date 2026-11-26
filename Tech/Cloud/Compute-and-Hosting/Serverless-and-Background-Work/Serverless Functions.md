@@ -1,5 +1,5 @@
 ---
-aliases: ["tech/cloud/serverless-functions"]
+aliases: ["tech/cloud/serverless-functions", "tech/cloud/compute-and-hosting/serverless-functions"]
 type: atomic
 tags: [coding/azure, devops, coding/distributed-systems, coding/architecture]
 date: 2026-10-01

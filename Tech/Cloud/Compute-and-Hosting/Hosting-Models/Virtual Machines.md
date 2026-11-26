@@ -1,5 +1,5 @@
 ---
-aliases: ["tech/cloud/virtual-machines"]
+aliases: ["tech/cloud/virtual-machines", "tech/cloud/compute-and-hosting/virtual-machines"]
 type: atomic
 tags: [coding/cloud, infrastructure]
 date: 2026-10-31
